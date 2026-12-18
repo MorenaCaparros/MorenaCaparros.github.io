@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Morena Caparrós · Portfolio</title>
+<meta name="description" content="Full-stack developer y analista de datos con foco en IA y automatización. Proyectos, demos y código.">
+<style>
+  :root {
+    --bg: #fbfaf7; --surface: #ffffff; --ink: #1d1d1f; --muted: #5f6368; --line: #e6e3dc;
+    --accent: #1f5fbf; --accent-soft: #e8f0fc; --tag: #f2f0eb;
+    --radius: 14px; --max: 1080px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #121314; --surface: #1b1c1e; --ink: #ececec; --muted: #a2a6ab; --line: #2c2e31;
+            --accent: #7aa7f0; --accent-soft: #1d2a3d; --tag: #26282b; }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+         font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+
+  header.top { position: sticky; top: 0; z-index: 5; background: color-mix(in srgb, var(--bg) 88%, transparent);
+               backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+  header.top .wrap { display: flex; align-items: center; gap: 20px; height: 58px; }
+  header.top .name { font-weight: 650; color: var(--ink); }
+  header.top nav { display: flex; gap: 18px; margin-left: auto; font-size: 15px; }
+  header.top nav a { color: var(--muted); }
+  .lang { display: flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; }
+  .lang button { border: 0; background: none; color: var(--muted); font: inherit; font-size: 13px;
+                 padding: 4px 11px; cursor: pointer; }
+  .lang button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+
+  .hero { padding: 76px 0 44px; }
+  .hero h1 { font-size: clamp(32px, 5vw, 48px); line-height: 1.1; margin: 0 0 14px; letter-spacing: -0.02em; }
+  .hero p.lead { font-size: 19px; color: var(--muted); max-width: 680px; margin: 0 0 22px; }
+  .hero .links { display: flex; flex-wrap: wrap; gap: 10px; }
+  .btn { display: inline-block; padding: 9px 16px; border-radius: 999px; border: 1px solid var(--line);
+         background: var(--surface); color: var(--ink); font-size: 15px; }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .btn:hover { text-decoration: none; border-color: var(--accent); }
+  .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-top: 40px; }
+  .fact { border-left: 3px solid var(--accent); padding: 2px 0 2px 14px; }
+  .fact b { display: block; font-size: 15px; }
+  .fact span { color: var(--muted); font-size: 14px; }
+
+  section { padding: 44px 0; }
+  section h2 { font-size: 26px; margin: 0 0 6px; letter-spacing: -0.01em; }
+  section p.sub { color: var(--muted); margin: 0 0 26px; max-width: 700px; }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 18px; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+          padding: 22px; display: flex; flex-direction: column; }
+  .card .head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 4px; }
+  .card h3 { margin: 0; font-size: 19px; }
+  .status { font-size: 12px; padding: 2px 9px; border-radius: 999px; background: var(--accent-soft);
+            color: var(--accent); white-space: nowrap; }
+  .card .kind { color: var(--muted); font-size: 14px; margin-bottom: 10px; }
+  .card p { margin: 0 0 12px; font-size: 15px; }
+  .card ul { margin: 0 0 14px; padding-left: 18px; font-size: 14.5px; color: var(--muted); }
+  .card ul li { margin-bottom: 3px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: auto 0 14px; padding-top: 4px; }
+  .tags span { background: var(--tag); border-radius: 6px; padding: 2px 8px; font-size: 12.5px; color: var(--muted); }
+  .card .actions { display: flex; flex-wrap: wrap; gap: 14px; font-size: 14.5px; font-weight: 550; }
+  .card.featured { grid-column: 1 / -1; }
+  @media (min-width: 760px) {
+    .card.featured { display: grid; grid-template-columns: 1.25fr 1fr; gap: 6px 30px; }
+    .card.featured .col2 { display: flex; flex-direction: column; }
+  }
+
+  .small-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px 26px; }
+  .small-list div { border-top: 1px solid var(--line); padding-top: 12px; font-size: 15px; }
+  .small-list b { display: block; }
+  .small-list span { color: var(--muted); font-size: 14px; }
+
+  .stack { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 18px; }
+  .stack div b { display: block; font-size: 14px; text-transform: uppercase; letter-spacing: 0.04em;
+                 color: var(--muted); margin-bottom: 4px; }
+  .stack div { font-size: 15px; }
+
+  footer { border-top: 1px solid var(--line); padding: 30px 0 50px; color: var(--muted); font-size: 14px; }
+
+  [data-lang="en"] .es, [data-lang="es"] .en { display: none !important; }
+</style>
+</head>
+<body data-lang="es">
+
+<header class="top">
+  <div class="wrap">
+    <a class="name" href="#">Morena Caparrós</a>
+    <nav>
+      <a href="#proyectos"><span class="es">Proyectos</span><span class="en">Projects</span></a>
+      <a href="#otros"><span class="es">Más</span><span class="en">More</span></a>
+      <a href="#stack">Stack</a>
+      <a href="#contacto"><span class="es">Contacto</span><span class="en">Contact</span></a>
+    </nav>
+    <div class="lang" role="group" aria-label="Idioma / Language">
+      <button type="button" data-set="es" aria-pressed="true">ES</button>
+      <button type="button" data-set="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="hero">
+    <h1>Morena Caparrós</h1>
+    <p class="lead">
+      <span class="es">Full-stack developer y analista de datos con foco en IA y automatización. Construyo sistemas completos, de la base de datos a la app, y los pongo a funcionar con gente real.</span>
+      <span class="en">Full-stack developer and data analyst focused on AI and automation. I build complete systems, from the database to the app, and put them to work with real people.</span>
+    </p>
+    <div class="links">
+      <a class="btn primary" href="#proyectos"><span class="es">Ver proyectos</span><span class="en">See projects</span></a>
+      <a class="btn" href="https://github.com/MorenaCaparros">GitHub</a>
+      <a class="btn" href="https://www.linkedin.com/in/morenacaparros/">LinkedIn</a>
+    </div>
+    <div class="facts">
+      <div class="fact"><b><span class="es">Líder de Operaciones Internas</span><span class="en">Internal Operations Lead</span></b>
+        <span class="es">Grupo Kelsoft · más de 10 plataformas internas en producción</span>
+        <span class="en">Grupo Kelsoft · 10+ internal platforms in production</span></div>
+      <div class="fact"><b><span class="es">Paper en CoNaIISI 2026</span><span class="en">Paper at CoNaIISI 2026</span></b>
+        <span class="es">Entre los 6 mejores trabajos</span><span class="en">Selected among the top 6</span></div>
+      <div class="fact"><b>Claude Certified Architect</b><span>Foundations · Anthropic, 2026</span></div>
+      <div class="fact"><b><span class="es">Lic. en Ciencia de Datos</span><span class="en">B.Sc. in Data Science</span></b>
+        <span>UCASAL · <span class="es">en curso</span><span class="en">in progress</span></span></div>
+    </div>
+  </div>
+
+  <section id="proyectos">
+    <h2><span class="es">Proyectos</span><span class="en">Projects</span></h2>
+    <p class="sub">
+      <span class="es">Proyectos personales y con organizaciones. Los de mi trabajo en Kelsoft no están acá porque su código es privado.</span>
+      <span class="en">Personal projects and work with organizations. My projects at Kelsoft are not listed because their code is private.</span>
+    </p>
+
+    <div class="grid">
+
+      <!-- FOJA -->
+      <article class="card featured">
+        <div>
+          <div class="head"><h3>Foja</h3>
+            <span class="status"><span class="es">En prueba en un estudio</span><span class="en">Piloting at a law firm</span></span></div>
+          <div class="kind"><span class="es">Sistema de gestión para estudios jurídicos</span><span class="en">Case management system for law firms</span></div>
+          <p class="es">Una alternativa a Lex Doctor pensada para estudios chicos de la Provincia de Buenos Aires. Se instala como un .exe en la PC del estudio, no necesita internet y el resto de las computadoras entra por el navegador.</p>
+          <p class="en">An alternative to the market-leading legacy software, built for small law firms in Buenos Aires Province. It installs as a single .exe on the office computer, works without internet, and everyone else connects from the browser.</p>
+          <ul class="es">
+            <li>Expedientes, agenda sincronizada con Google Calendar y escritos con historial de versiones</li>
+            <li>Importa y exporta Word, y busca dentro de PDF y .docx</li>
+            <li>Calculadora de plazos procesales y de liquidación laboral</li>
+            <li>Roles y permisos, verificación en dos pasos, registro de cambios y backups</li>
+          </ul>
+          <ul class="en">
+            <li>Case files, calendar synced with Google Calendar, and documents with version history</li>
+            <li>Word import and export, full-text search inside PDF and .docx</li>
+            <li>Procedural deadline and labor settlement calculators</li>
+            <li>Roles and permissions, two-factor auth, audit log and backups</li>
+          </ul>
+        </div>
+        <div class="col2">
+          <div class="tags"><span>Python</span><span>Django</span><span>PostgreSQL</span><span>SQLite</span><span>Google Calendar API</span><span>Inno Setup</span><span>Web Push</span></div>
+          <div class="actions">
+            <a href="https://github.com/MorenaCaparros/foja"><span class="es">Código</span><span class="en">Code</span> →</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- APA -->
+      <article class="card featured">
+        <div>
+          <div class="head"><h3><span class="es">Plataforma APA</span><span class="en">APA Platform</span></h3>
+            <span class="status"><span class="es">Completo</span><span class="en">Complete</span></span></div>
+          <div class="kind"><span class="es">Seguimiento educativo con IA, junto a una ONG</span><span class="en">AI-assisted learning tracking, built with an NGO</span></div>
+          <p class="es">Una PWA para que los voluntarios de alfabetización registren cada sesión con chicos en contextos vulnerables desde el celular, en menos de 5 minutos, en vez de hacerlo en papel.</p>
+          <p class="en">A PWA so literacy volunteers can log each session with children in vulnerable contexts from their phone, in under 5 minutes, instead of on paper.</p>
+          <ul class="es">
+            <li>Análisis del progreso y alertas tempranas con Gemini</li>
+            <li>RAG sobre bibliografía psicopedagógica con citas a la fuente (pgvector)</li>
+            <li>Funciona sin conexión y sincroniza al volver</li>
+            <li>Datos de menores protegidos con RLS, roles y cifrado AES-256</li>
+          </ul>
+          <ul class="en">
+            <li>Progress analysis and early alerts with Gemini</li>
+            <li>RAG over educational psychology literature with source citations (pgvector)</li>
+            <li>Offline-first with automatic sync</li>
+            <li>Minors' data protected with RLS, roles and AES-256 encryption</li>
+          </ul>
+        </div>
+        <div class="col2">
+          <div class="tags"><span>Next.js 14</span><span>TypeScript</span><span>Supabase</span><span>PostgreSQL</span><span>Gemini</span><span>LangChain.js</span><span>IndexedDB</span><span>Vitest</span></div>
+          <div class="actions">
+            <a href="https://github.com/MorenaCaparros/plataformaAPA-portfolio"><span class="es">Código</span><span class="en">Code</span> →</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- CASITAPP -->
+      <article class="card">
+        <div class="head"><h3>Casitapp</h3>
+          <span class="status"><span class="es">En desarrollo</span><span class="en">In development</span></span></div>
+        <div class="kind"><span class="es">App iOS y Android</span><span class="en">iOS and Android app</span></div>
+        <p class="es">Tareas del hogar repartidas entre quienes conviven, con un sistema de puntos para que nadie lleve la cuenta a mano. Funciona sin conexión y se sincroniza en tiempo real.</p>
+        <p class="en">Household chores shared among roommates or family, with a points system so nobody has to keep score by hand. Works offline and syncs in real time.</p>
+        <div class="tags"><span>React Native</span><span>Expo</span><span>TypeScript</span><span>Supabase</span><span>pg_cron</span><span>TanStack Query</span><span>RevenueCat</span><span>Jest · pgTAP</span><span>Claude Code hooks</span></div>
+        <div class="actions"><a href="https://github.com/MorenaCaparros/casitapp-portfolio"><span class="es">Código</span><span class="en">Code</span> →</a></div>
+      </article>
+
+      <!-- NUVAI -->
+      <article class="card">
+        <div class="head"><h3>Nuvai</h3>
+          <span class="status"><span class="es">En desarrollo</span><span class="en">In development</span></span></div>
+        <div class="kind"><span class="es">App de cosmética</span><span class="en">Skincare app</span></div>
+        <p class="es">Escaneás un producto de cosmética y la app lee los ingredientes con Google Vision para explicarte qué tiene. Tiene tres entornos y está en varios idiomas.</p>
+        <p class="en">Scan a skincare product and the app reads its ingredients with Google Vision to explain what's inside. Multilingual, with three environments.</p>
+        <div class="tags"><span>React Native</span><span>Expo Router</span><span>TypeScript</span><span>Google Vision</span><span>Supabase</span><span>i18n</span><span>Jest</span><span>EAS</span></div>
+        <div class="actions" style="color:var(--muted);font-weight:400"><span class="es">Código privado</span><span class="en">Private code</span></div>
+      </article>
+
+      <!-- VESTED REWARDS -->
+      <article class="card">
+        <div class="head"><h3>Vested Rewards</h3>
+          <span class="status">Hackathon 2026</span></div>
+        <div class="kind">Cardano DevX Hackathon</div>
+        <p class="es">Fondos en Cardano que se liberan de a poco y solo si se cumple una condición. Sirve para pagar premios por hitos cumplidos y también para herencias con check-ins. Lo hice sola en cuatro días.</p>
+        <p class="en">Funds on Cardano that unlock gradually, and only while a condition holds. Pays rewards milestone by milestone, and also works for inheritance with check-ins. Built solo in four days.</p>
+        <div class="tags"><span>Aiken</span><span>Cardano</span><span>TypeScript</span><span>Smart contracts</span></div>
+        <div class="actions">
+          <a href="https://morenacaparros.github.io/vested-rewards/">Demo →</a>
+          <a href="https://youtu.be/RiUSR1UDe9Y">Video →</a>
+          <a href="https://github.com/MorenaCaparros/vested-rewards"><span class="es">Código</span><span class="en">Code</span> →</a>
+        </div>
+      </article>
+
+      <!-- GEODROP -->
+      <article class="card">
+        <div class="head"><h3>GeoDrop Neural Edge</h3>
+          <span class="status">Paper · CoNaIISI 2026</span></div>
+        <div class="kind"><span class="es">TinyML para agricultura de precisión</span><span class="en">TinyML for precision agriculture</span></div>
+        <p class="es">Dos redes LSTM cuantizadas a INT8 (42 KB) que corren en un ESP32 y predicen el estrés hídrico a 24 horas. Con datos sintéticos anticipó 73 de 88 episodios críticos, contra 63 sin IA. Fue elegido entre los 6 mejores trabajos del congreso.</p>
+        <p class="en">Two LSTM networks quantized to INT8 (42 KB), running on an ESP32 to forecast water stress 24 hours ahead. Validated on synthetic data, it anticipated 73 of 88 critical episodes versus 63 without AI. Selected among the conference's top 6 papers.</p>
+        <div class="tags"><span>TinyML</span><span>LSTM</span><span>ESP32</span><span>Python</span><span>Edge computing</span></div>
+        <div class="actions">
+          <a href="https://geodrop-conaiisi.netlify.app"><span class="es">Presentación</span><span class="en">Presentation</span> →</a>
+          <a href="https://doi.org/10.5281/zenodo.23815208">Paper (Zenodo) →</a>
+        </div>
+      </article>
+
+      <!-- HUELLA IA -->
+      <article class="card">
+        <div class="head"><h3>Tu Huella IA</h3>
+          <span class="status"><span class="es">Usada en un evento</span><span class="en">Used at a live event</span></span></div>
+        <div class="kind">Global.IA 2025</div>
+        <p class="es">Una encuesta antes y después del evento que mide cómo cambia la percepción sobre la IA. Gemini analiza el sentimiento de las respuestas y el resultado sale en un gráfico radar que se puede descargar.</p>
+        <p class="en">A before-and-after survey that measures how attendees' views on AI change. Gemini runs sentiment analysis and results are shown as a downloadable radar chart.</p>
+        <div class="tags"><span>Next.js</span><span>Gemini</span><span>Apps Script</span><span>Vercel</span></div>
+        <div class="actions">
+          <a href="https://huelladigital-gamma.vercel.app">Demo →</a>
+          <a href="https://github.com/MorenaCaparros/huelladigital"><span class="es">Código</span><span class="en">Code</span> →</a>
+        </div>
+      </article>
+
+      <!-- CHAT DATOS -->
+      <article class="card">
+        <div class="head"><h3><span class="es">Chat con tus datos</span><span class="en">Chat with your data</span></h3></div>
+        <div class="kind"><span class="es">Consultas en lenguaje natural</span><span class="en">Natural-language analytics</span></div>
+        <p class="es">Le preguntás en español a un dataset de 1.500 tickets de soporte. Un LLM traduce la pregunta a pandas y la app arma la tabla y el gráfico.</p>
+        <p class="en">Ask questions in plain language about a dataset of 1,500 support tickets. An LLM translates them into pandas queries and the app builds the table and chart.</p>
+        <div class="tags"><span>Python</span><span>Streamlit</span><span>pandas</span><span>Llama 3 (Groq)</span><span>Plotly</span></div>
+        <div class="actions"><a href="https://github.com/MorenaCaparros/Portfolio"><span class="es">Código</span><span class="en">Code</span> →</a></div>
+      </article>
+
+      <!-- STREAMRADAR -->
+      <article class="card">
+        <div class="head"><h3>StreamRadar</h3></div>
+        <div class="kind"><span class="es">Dashboard de plataformas de streaming</span><span class="en">Streaming platforms dashboard</span></div>
+        <p class="es">Toma datos de las APIs de Twitch, YouTube y Kick, los analiza en notebooks y actualiza el dashboard solo con GitHub Actions.</p>
+        <p class="en">Pulls data from the Twitch, YouTube and Kick APIs, analyzes it in notebooks and refreshes the dashboard automatically with GitHub Actions.</p>
+        <div class="tags"><span>Python</span><span>REST APIs</span><span>Jupyter</span><span>GitHub Actions</span></div>
+        <div class="actions"><a href="https://github.com/MorenaCaparros/StreamRadar"><span class="es">Código</span><span class="en">Code</span> →</a></div>
+      </article>
+
+      <!-- SIMULACION -->
+      <article class="card">
+        <div class="head"><h3><span class="es">Simulación de un centro de apoyo escolar</span><span class="en">Tutoring center simulation</span></h3></div>
+        <div class="kind">UCASAL · <span class="es">Modelos y Simulación</span><span class="en">Modeling and Simulation</span></div>
+        <p class="es">Una simulación de eventos discretos para ver si los voluntarios alcanzan para cubrir la demanda. Compara 5 escenarios y 2 políticas de asignación, mide esperas y ocupación, y tiene un dashboard en Streamlit.</p>
+        <p class="en">A discrete-event simulation to check whether volunteers can keep up with demand. It compares 5 scenarios and 2 assignment policies, measures wait times and utilization, and includes a Streamlit dashboard.</p>
+        <div class="tags"><span>Python</span><span>SimPy</span><span>Streamlit</span></div>
+        <div class="actions"><a href="https://github.com/MorenaCaparros/Modelos-y-Simulacion-Asociacion-Civil"><span class="es">Código</span><span class="en">Code</span> →</a></div>
+      </article>
+
+      <!-- TF-IDF -->
+      <article class="card">
+        <div class="head"><h3><span class="es">Recomendador de material</span><span class="en">Learning material recommender</span></h3></div>
+        <div class="kind">UCASAL · <span class="es">Análisis de Datos Masivos</span><span class="en">Big Data Analysis</span></div>
+        <p class="es">Recomienda el documento más adecuado para cada chico según la dificultad diagnosticada, usando TF-IDF y similitud coseno.</p>
+        <p class="en">Recommends the best-fitting document for each child based on their diagnosed difficulty, using TF-IDF and cosine similarity.</p>
+        <div class="tags"><span>Python</span><span>scikit-learn</span><span>pandas</span></div>
+        <div class="actions"><a href="https://github.com/MorenaCaparros/Analisis-de-Datos-Asociacion-Civil"><span class="es">Código</span><span class="en">Code</span> →</a></div>
+      </article>
+
+    </div>
+  </section>
+
+  <section id="otros">
+    <h2><span class="es">Más cosas que hice</span><span class="en">More things I've built</span></h2>
+    <p class="sub"><span class="es">Proyectos más chicos, de cursos o de práctica.</span><span class="en">Smaller projects, coursework and practice.</span></p>
+    <div class="small-list">
+      <div><b><a href="https://github.com/MorenaCaparros/SimuladorCaosOficina"><span class="es">Simulador de Caos en la Oficina</span><span class="en">Office Chaos Simulator</span></a></b>
+        <span class="es">Juego web de decisiones con dificultad que se adapta. JavaScript.</span><span class="en">Web decision game with adaptive difficulty. JavaScript.</span></div>
+      <div><b><a href="https://github.com/MorenaCaparros/challenge-alkemy-data-analytics">Challenge Alkemy · Data Analytics</a></b>
+        <span class="es">ETL de bibliotecas, museos y cines argentinos a SQL. Python.</span><span class="en">ETL of Argentine libraries, museums and cinemas into SQL. Python.</span></div>
+      <div><b><a href="https://github.com/MorenaCaparros/ScrappingProyectoGrupal"><span class="es">E-commerce Olist</span><span class="en">Olist e-commerce</span></a></b>
+        <span class="es">Proyecto grupal de scraping y análisis con Python y SQL.</span><span class="en">Group scraping and analysis project. Python and SQL.</span></div>
+      <div><b><a href="https://github.com/MorenaCaparros/PowerBi-Coderhouse"><span class="es">Proyecto final de Power BI</span><span class="en">Power BI final project</span></a></b>
+        <span>CoderHouse.</span></div>
+      <div><b><a href="https://github.com/MorenaCaparros/CienciaDatos-Java-TpFinal"><span class="es">Sistema de reservas de vuelos</span><span class="en">Flight booking system</span></a></b>
+        <span class="es">Programación orientada a objetos en Java.</span><span class="en">Object-oriented programming in Java.</span></div>
+      <div><b><span class="es">Landing para un estudio jurídico</span><span class="en">Law firm landing page</span></b>
+        <span>Next.js · Netlify.</span></div>
+    </div>
+  </section>
+
+  <section id="stack">
+    <h2>Stack</h2>
+    <p class="sub"><span class="es">Lo que uso en el día a día y en estos proyectos.</span><span class="en">What I use day to day and in these projects.</span></p>
+    <div class="stack">
+      <div><b><span class="es">Lenguajes</span><span class="en">Languages</span></b>TypeScript, JavaScript, Python, SQL, R, Java</div>
+      <div><b>Frameworks</b>React, Next.js, React Native, Expo, Django, Astro</div>
+      <div><b><span class="es">Datos</span><span class="en">Data</span></b>PostgreSQL, Supabase, Firebase, MongoDB, pandas, PySpark, Databricks</div>
+      <div><b><span class="es">IA</span><span class="en">AI</span></b>Claude API, Gemini, OpenRouter, Google Vision, MCP, TinyML</div>
+      <div><b><span class="es">Automatización</span><span class="en">Automation</span></b>n8n, Make, Apps Script, REST APIs</div>
+      <div><b>Cloud · DevOps</b>AWS, Google Cloud, Docker, GitHub Actions, EAS</div>
+      <div><b><span class="es">Visualización</span><span class="en">Visualization</span></b>Power BI, Looker Studio, Tableau, Streamlit</div>
+      <div><b><span class="es">Calidad</span><span class="en">Quality</span></b>Jest, Vitest, pgTAP, Maestro, typecheck, lint</div>
+    </div>
+  </section>
+
+  <section id="contacto">
+    <h2><span class="es">Contacto</span><span class="en">Contact</span></h2>
+    <p class="sub">
+      <span class="es">Mar del Plata, Argentina (UTC-3). Trabajo en remoto, en español o en inglés.</span>
+      <span class="en">Mar del Plata, Argentina (UTC-3). Open to remote work in English or Spanish.</span>
+    </p>
+    <div class="links" style="display:flex;flex-wrap:wrap;gap:10px">
+      <a class="btn primary" href="mailto:morens217@gmail.com">morens217@gmail.com</a>
+      <a class="btn" href="https://www.linkedin.com/in/morenacaparros/">LinkedIn</a>
+      <a class="btn" href="https://github.com/MorenaCaparros">GitHub</a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">© 2026 Morena Caparrós</div>
+</footer>
+
+<script>
+  (function () {
+    var body = document.body;
+    var saved = null;
+    try { saved = localStorage.getItem("lang"); } catch (e) {}
+    var initial = saved || ((navigator.language || "es").toLowerCase().indexOf("es") === 0 ? "es" : "en");
+    function setLang(l) {
+      body.setAttribute("data-lang", l);
+      document.documentElement.lang = l;
+      document.querySelectorAll(".lang button").forEach(function (b) {
+        b.setAttribute("aria-pressed", b.getAttribute("data-set") === l ? "true" : "false");
+      });
+      try { localStorage.setItem("lang", l); } catch (e) {}
+    }
+    document.querySelectorAll(".lang button").forEach(function (b) {
+      b.addEventListener("click", function () { setLang(b.getAttribute("data-set")); });
+    });
+    setLang(initial);
+  })();
+</script>
+</body>
+</html>
