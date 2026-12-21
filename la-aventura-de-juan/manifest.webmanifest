@@ -1,0 +1,10 @@
+{
+  "name": "La Aventura de Juan",
+  "short_name": "Aventura de Juan",
+  "start_url": "./index.html",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#1e293b",
+  "theme_color": "#1e293b",
+  "icons": [{ "src": "apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }]
+}
