@@ -5,85 +5,94 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Morena Caparrós · Portfolio</title>
 <meta name="description" content="Full-stack developer y analista de datos con foco en IA y automatización. Proyectos, demos y código.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@700;800&display=swap">
+<link rel="icon" href="img/icon.svg">
+<meta property="og:title" content="Morena Caparrós · Portfolio">
+<meta property="og:description" content="Full-stack developer y analista de datos con foco en IA y automatización.">
+<meta property="og:image" content="https://morenacaparros.github.io/img/og.png">
+<meta property="og:url" content="https://morenacaparros.github.io">
+<meta name="twitter:card" content="summary_large_image">
 <style>
-  :root {
-    --bg: #fbfaf7; --surface: #ffffff; --ink: #1d1d1f; --muted: #5f6368; --line: #e6e3dc;
-    --accent: #1f5fbf; --accent-soft: #e8f0fc; --tag: #f2f0eb;
-    --radius: 14px; --max: 1080px;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root { --bg: #121314; --surface: #1b1c1e; --ink: #ececec; --muted: #a2a6ab; --line: #2c2e31;
-            --accent: #7aa7f0; --accent-soft: #1d2a3d; --tag: #26282b; }
-  }
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body { margin: 0; background: var(--bg); color: var(--ink);
-         font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-  a { color: var(--accent); text-decoration: none; }
-  a:hover { text-decoration: underline; }
-  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+:root{color-scheme:light dark;--bg:#fff;--card:#fff;--ink:#0c2340;--mut:#4d6076;--line:#d8e2ea;--sea:#0a4f9c;--sea2:#1c74c4;--sea3:#4aa3dc;--sky1:#7fcdf0;--sky2:#fdeccb;--sun:#ffc531;--coral:#ff5b45;--link:#0a4f9c;--sand:#fbe3b1;--field:#fff1cf;--tag:#e7f3fa;--fur:#7a5240;--fur2:#5d3c2f;--fur3:#a87a60}
+@media(prefers-color-scheme:dark){:root{--bg:#081626;--card:#10243a;--ink:#eef5fb;--mut:#a9bccd;--line:#21405c;--sea:#083a75;--sea2:#0f569b;--sea3:#2b7db8;--sky1:#0c1f45;--sky2:#7d5a86;--sun:#ffe9ae;--link:#86c6f4;--sand:#c9a56b;--field:#132c46;--tag:#1b3a56}}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Figtree,system-ui,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Gabarito,Figtree,system-ui,sans-serif;line-height:1.08;margin:0;text-wrap:balance}
+a{color:var(--link);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--coral);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1200px;margin:0 auto;padding-inline:max(20px,4vw)}
+[data-lang=en] .es,[data-lang=es] .en{display:none!important}
 
-  header.top { position: sticky; top: 0; z-index: 5; background: color-mix(in srgb, var(--bg) 88%, transparent);
-               backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
-  header.top .wrap { display: flex; align-items: center; gap: 20px; height: 58px; }
-  header.top .name { font-weight: 650; color: var(--ink); }
-  header.top nav { display: flex; gap: 18px; margin-left: auto; font-size: 15px; }
-  header.top nav a { color: var(--muted); }
-  .lang { display: flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; }
-  .lang button { border: 0; background: none; color: var(--muted); font: inherit; font-size: 13px;
-                 padding: 4px 11px; cursor: pointer; }
-  .lang button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+header.top{position:sticky;top:0;z-index:9;background:var(--bg);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;gap:22px;height:62px}
+.name{font:700 19px Gabarito,sans-serif;color:var(--ink);text-decoration:none}
+nav{display:flex;gap:4px;margin-left:auto}
+nav a{color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;padding:10px}
+nav a:hover{color:var(--link);text-decoration:underline}
+.lang{display:flex;background:var(--tag);border-radius:99px;padding:3px}
+.lang button{border:0;background:none;color:var(--ink);font:700 14px Figtree,sans-serif;min-width:42px;height:38px;border-radius:99px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--sea);color:#fff}
 
-  .hero { padding: 76px 0 44px; }
-  .hero h1 { font-size: clamp(32px, 5vw, 48px); line-height: 1.1; margin: 0 0 14px; letter-spacing: -0.02em; }
-  .hero p.lead { font-size: 19px; color: var(--muted); max-width: 680px; margin: 0 0 22px; }
-  .hero .links { display: flex; flex-wrap: wrap; gap: 10px; }
-  .btn { display: inline-block; padding: 9px 16px; border-radius: 999px; border: 1px solid var(--line);
-         background: var(--surface); color: var(--ink); font-size: 15px; }
-  .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
-  .btn:hover { text-decoration: none; border-color: var(--accent); }
-  .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-top: 40px; }
-  .fact { border-left: 3px solid var(--accent); padding: 2px 0 2px 14px; }
-  .fact b { display: block; font-size: 15px; }
-  .fact span { color: var(--muted); font-size: 14px; }
+.hero{position:relative;overflow:hidden;background:linear-gradient(var(--sky1),var(--sky2) 78%);height:clamp(560px,82vh,720px)}
+.hero>svg{position:absolute;bottom:-1px;left:0;width:100%;height:100%}
+.hero .wrap{position:relative;padding-top:clamp(44px,8vh,92px)}
+.hero h1{font-size:clamp(44px,6.4vw,84px);font-weight:800;letter-spacing:-.02em}
+.lead{font-size:clamp(17px,1.5vw,20px);line-height:1.5;max-width:31em;margin:18px 0 24px;font-weight:500}
+.links{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:99px;font-weight:700;text-decoration:none;background:#fff;color:#0c2340;transition:transform .15s}
+.btn.primary{background:#0c2340;color:#fff}
+.btn:hover{transform:translateY(-2px)}
+.wave{animation:w 9s ease-in-out infinite alternate}.wave.b{animation-duration:13s;animation-direction:alternate-reverse}
+@keyframes w{from{transform:translateX(-24px)}to{transform:translateX(24px)}}
 
-  section { padding: 44px 0; }
-  section h2 { font-size: 26px; margin: 0 0 6px; letter-spacing: -0.01em; }
-  section p.sub { color: var(--muted); margin: 0 0 26px; max-width: 700px; }
+.sea{background:var(--sea);color:#fff}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;padding-block:30px 46px}
+.fact b{display:block;font:700 21px/1.2 Gabarito,sans-serif;margin-bottom:5px}
+.fact>span{color:#d5e8f8;font-size:15.5px}
 
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 18px; }
-  .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
-          padding: 22px; display: flex; flex-direction: column; }
-  .card .head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 4px; }
-  .card h3 { margin: 0; font-size: 19px; }
-  .status { font-size: 12px; padding: 2px 9px; border-radius: 999px; background: var(--accent-soft);
-            color: var(--accent); white-space: nowrap; }
-  .card .kind { color: var(--muted); font-size: 14px; margin-bottom: 10px; }
-  .card p { margin: 0 0 12px; font-size: 15px; }
-  .card ul { margin: 0 0 14px; padding-left: 18px; font-size: 14.5px; color: var(--muted); }
-  .card ul li { margin-bottom: 3px; }
-  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: auto 0 14px; padding-top: 4px; }
-  .tags span { background: var(--tag); border-radius: 6px; padding: 2px 8px; font-size: 12.5px; color: var(--muted); }
-  .card .actions { display: flex; flex-wrap: wrap; gap: 14px; font-size: 14.5px; font-weight: 550; }
-  .card.featured { grid-column: 1 / -1; }
-  @media (min-width: 760px) {
-    .card.featured { display: grid; grid-template-columns: 1.25fr 1fr; gap: 6px 30px; }
-    .card.featured .col2 { display: flex; flex-direction: column; }
-  }
+section{padding-block:clamp(48px,7vw,88px)}
+h2{font-size:clamp(34px,4.2vw,52px);font-weight:800;letter-spacing:-.015em}
+.sub{color:var(--mut);max-width:42em;margin:12px 0 34px;font-size:17.5px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}
+.card{background:var(--card);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 0 0 1px var(--line);transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-4px);box-shadow:0 0 0 1px var(--line),0 16px 30px -14px #0a4f9c66}
+.pic{display:block;aspect-ratio:16/10;overflow:hidden;background:var(--c,var(--sea2))}
+.pic img,.pic svg{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.body{padding:20px 22px 22px;display:flex;flex-direction:column;flex:1}
+.head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px}
+.card h3{font-size:24px;font-weight:700}
+.status{font-size:13.5px;font-weight:700;padding:3px 11px;border-radius:99px;background:var(--sun);color:#3a2600}
+.kind{color:var(--mut);font-weight:600;font-size:15px;margin:4px 0 10px}
+.card p{margin:0 0 14px}
+.card ul{margin:0 0 16px;padding-left:20px;color:var(--mut)}.card li{margin-bottom:4px}.card li::marker{color:var(--coral)}
+.note{color:var(--mut);font-size:15px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:auto 0 14px}
+.tags span{background:var(--tag);border-radius:7px;padding:3px 9px;font-size:13.5px;font-weight:500}
+.actions{display:flex;flex-wrap:wrap;gap:4px 18px;font-weight:700}.actions a{padding:8px 0}
+.featured{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+.featured .pic{aspect-ratio:auto;height:100%;min-height:340px}
+.featured .pic img{object-position:left top}
+.featured:nth-child(even) .pic{order:2}
+.featured .tags{margin-top:0}.featured .body{justify-content:center}
+.featured .body{padding:32px 34px}.featured h3{font-size:36px}
 
-  .small-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px 26px; }
-  .small-list div { border-top: 1px solid var(--line); padding-top: 12px; font-size: 15px; }
-  .small-list b { display: block; }
-  .small-list span { color: var(--muted); font-size: 14px; }
+.more{background:var(--field)}
+.small-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 34px}
+.small-list b{display:block;font:700 19px/1.25 Gabarito,sans-serif;margin-bottom:3px}
+.small-list>div>span{color:var(--mut)}
+.stack{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:30px 34px;margin-top:34px}
+.stack b{display:block;font:700 20px Gabarito,sans-serif;margin-bottom:4px}
+.contact{background:var(--coral);color:#2b0a04}
+.contact .sub{color:inherit;font-weight:500}
+.mail{display:inline-block;font:800 clamp(25px,5vw,58px)/1.1 Gabarito,sans-serif;color:inherit;margin-bottom:28px;text-decoration-thickness:3px;overflow-wrap:anywhere}
+footer{background:var(--sea);color:#d5e8f8;padding:26px 0 34px;font-size:15px}
 
-  .stack { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 18px; }
-  .stack div b { display: block; font-size: 14px; text-transform: uppercase; letter-spacing: 0.04em;
-                 color: var(--muted); margin-bottom: 4px; }
-  .stack div { font-size: 15px; }
-
-  footer { border-top: 1px solid var(--line); padding: 30px 0 50px; color: var(--muted); font-size: 14px; }
-
-  [data-lang="en"] .es, [data-lang="es"] .en { display: none !important; }
+@media(max-width:980px){.grid,.small-list,.stack,.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.featured{display:flex}.featured .pic{order:0!important;aspect-ratio:16/9;height:auto;min-height:0}}
+@media(max-width:900px){.hero{height:840px}.hero>svg{width:1200px;height:600px;left:auto;right:0}}
+@media(max-width:640px){nav{display:none}.lang{margin-left:auto}.grid,.small-list,.stack{grid-template-columns:minmax(0,1fr)}.facts{gap:20px 18px}.fact b{font-size:18px}.featured .body{padding:22px}.featured h3{font-size:29px}.hero{height:740px}.hero .wrap{padding-top:30px}.hero>svg{width:880px;height:440px;left:calc(50% - 625px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body data-lang="es">
@@ -104,9 +113,37 @@
   </div>
 </header>
 
-<main class="wrap">
+<main>
 
   <div class="hero">
+<svg viewBox="0 0 1440 720" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
+<circle cx="1010" cy="250" r="98" fill="var(--sun)"/>
+<g fill="#fff" opacity=".75"><path d="M690 150q8-34 44-30q22-34 58-14q40-8 44 30q20 4 18 20H680q-6-4 10-6z" transform="translate(520 40) scale(.85)"/><path d="M690 150q8-34 44-30q22-34 58-14q40-8 44 30q20 4 18 20H680q-6-4 10-6z" transform="translate(330 60) scale(.7)"/></g>
+<g fill="var(--sea3)" opacity=".55"><path d="M560 470V400h46v-34h40v52h34v-80h52v66h30v-40l22-30 22 30v62h40v-96h44v70h38v-34h50v56h40v-88h46v100h36v-54h54v40h40v-70h50v60h36v-34h54v94z"/></g>
+<path class="wave b" d="M-60 470q60-22 120 0t120 0t120 0t120 0t120 0t120 0t120 0t120 0t120 0t120 0t120 0t120 0t120 0V740H-60z" fill="var(--sea3)"/>
+<path class="wave" d="M-60 522q75-26 150 0t150 0t150 0t150 0t150 0t150 0t150 0t150 0t150 0t150 0V740H-60z" fill="var(--sea2)"/>
+<path d="M760 660C800 590 880 572 980 566c150-10 320-4 480 20v154H740z" fill="var(--sand)"/>
+<path d="M760 660C800 590 880 572 980 566c60-4 120-6 180-4-160 12-300 40-350 110z" fill="#fff" opacity=".35"/>
+<g id="tents"><g><path d="M1290 590V500l62-46 62 46v90z" fill="#fff"/><path d="M1290 500l62-46v136h-20V500zM1372 500h20v90h-20z" fill="var(--coral)"/><path d="M1290 500l62-46 62 46-15.500 12-15.500-12-15.500 12-15.500-12-15.500 12-15.500-12-15.500 12z" fill="#0c2340"/><path d="M1352 454v-26l22 8-22 8" fill="var(--sun)" stroke="#0c2340" stroke-width="3"/></g></g>
+<ellipse cx="1080" cy="668" rx="236" ry="16" fill="#0c2340" opacity=".18"/>
+<g>
+<path d="M1236 640c36-6 60-26 82-18 14 6 2 18-14 22 20 2 32 12 22 20-16 10-58-2-92-4z" fill="var(--fur2)"/>
+<path d="M1010 372c-6-46 34-82 82-78 50 4 74 40 76 88 2 60 34 104 66 152 32 50 44 108 14 128-40 20-190 18-226 6-34-12-28-70-18-120 10-52 18-96 14-128-6-8-6-24-8-48z" fill="var(--fur)"/>
+<path d="M1168 382c2 60 34 104 66 152 32 50 44 108 14 128-20 10-70 14-120 14 90-30 96-90 62-160-24-50-46-90-46-140 0-44-14-66-40-80 42 8 62 40 64 86z" fill="var(--fur2)"/>
+<path d="M1018 428c10 46-6 96-14 142-6 40 0 76 22 88 44-20 58-90 48-150-6-40-30-70-56-80z" fill="var(--fur3)"/>
+<path d="M1012 376c-24-4-44 6-46 24-2 20 26 34 56 32 24-2 38-16 36-34-2-16-22-20-46-22z" fill="var(--fur3)"/>
+<path d="M966 392c-6-12 6-22 18-20s14 14 6 20-20 8-24 0z" fill="#1c1210"/>
+<path d="M980 412q16 14 40 4" fill="none" stroke="#1c1210" stroke-width="4" stroke-linecap="round"/>
+<path d="M1030 400l54-8M1030 410l54 6M1026 420l46 18" stroke="#fff" stroke-width="2.500" stroke-linecap="round"/>
+<path d="M1006 346l100-8" stroke="#0c2340" stroke-width="7"/><path d="M1000 340h40c4 24-8 34-20 34s-22-12-20-34zM1050 336h46c2 26-10 38-24 38s-24-14-22-38z" fill="#0c2340"/><path d="M1060 344l12 0-10 16zM1008 347h9l-8 12z" fill="#fff" opacity=".6"/>
+<path d="M1118 356q16 2 14 18" fill="none" stroke="var(--fur2)" stroke-width="7" stroke-linecap="round"/>
+</g>
+<g><path d="M786 520l116-6 26 124-116 10z" fill="#e9f1f7"/><path d="M786 520l116-6 3 14-116 6z" fill="#fff"/><path d="M838 588l12-9 14 7-2 16-14 9-12-9z" fill="var(--coral)"/><path d="M812 648l116-10 118 12-6 14-222 4z" fill="#b8c8d6"/><path d="M812 662l228-2-4 8-220 4z" fill="#8298ab"/></g>
+<path d="M1110 520c-30 20-60 66-98 96-26 20-50 20-52 32 0 14 40 12 74 2 50-14 96-50 116-90z" fill="var(--fur2)"/>
+<path class="wave b" d="M-60 640q90-24 180 0t180 0t180 0t180 0q60-14 100 30q200 34 740 26V740H-60z" fill="var(--sea)"/>
+<path d="M0 700h1440v30H0z" fill="var(--sea)"/>
+</svg>
+<div class="wrap">
     <h1>Morena Caparrós</h1>
     <p class="lead">
       <span class="es">Full-stack developer y analista de datos con foco en IA y automatización. Construyo sistemas completos, de la base de datos a la app, y los pongo a funcionar con gente real.</span>
@@ -117,7 +154,9 @@
       <a class="btn" href="https://github.com/MorenaCaparros">GitHub</a>
       <a class="btn" href="https://www.linkedin.com/in/morenacaparros/">LinkedIn</a>
     </div>
-    <div class="facts">
+    </div>
+  </div>
+  <div class="sea"><div class="wrap facts">
       <div class="fact"><b><span class="es">Líder de Operaciones Internas</span><span class="en">Internal Operations Lead</span></b>
         <span class="es">Grupo Kelsoft · más de 10 plataformas internas en producción</span>
         <span class="en">Grupo Kelsoft · 10+ internal platforms in production</span></div>
@@ -126,10 +165,9 @@
       <div class="fact"><b>Claude Certified Architect</b><span>Foundations · Anthropic, 2026</span></div>
       <div class="fact"><b><span class="es">Lic. en Ciencia de Datos</span><span class="en">B.Sc. in Data Science</span></b>
         <span>UCASAL · <span class="es">en curso</span><span class="en">in progress</span></span></div>
-    </div>
-  </div>
+  </div></div>
 
-  <section id="proyectos">
+  <section id="proyectos"><div class="wrap">
     <h2><span class="es">Proyectos</span><span class="en">Projects</span></h2>
     <p class="sub">
       <span class="es">Proyectos personales y con organizaciones. Los de mi trabajo en Kelsoft no están acá porque su código es privado.</span>
@@ -140,7 +178,8 @@
 
       <!-- FOJA -->
       <article class="card featured">
-        <div>
+        <div class="pic"><img src="img/foja.webp" alt="Pantalla de inicio de Foja con vencimientos y agenda"></div>
+        <div class="body">
           <div class="head"><h3>Foja</h3>
             <span class="status"><span class="es">En prueba en un estudio</span><span class="en">Piloting at a law firm</span></span></div>
           <div class="kind"><span class="es">Sistema de gestión para estudios jurídicos</span><span class="en">Case management system for law firms</span></div>
@@ -158,10 +197,8 @@
             <li>Procedural deadline and labor settlement calculators</li>
             <li>Roles and permissions, two-factor auth, audit log and backups</li>
           </ul>
-        </div>
-        <div class="col2">
           <div class="tags"><span>Python</span><span>Django</span><span>PostgreSQL</span><span>SQLite</span><span>Google Calendar API</span><span>Inno Setup</span><span>Web Push</span></div>
-          <p style="color:var(--muted);font-size:14px">
+          <p class="note">
             <span class="es">Demo con datos inventados. Usuario <b>visita</b>, clave <b>visita-foja-2026</b>. Puede tardar un minuto en abrir.</span>
             <span class="en">Demo with made-up data, in Spanish. User <b>visita</b>, password <b>visita-foja-2026</b>. It may take a minute to load.</span>
           </p>
@@ -169,12 +206,13 @@
             <a href="https://estudio-demo-digx.onrender.com">Demo →</a>
             <a href="https://github.com/MorenaCaparros/foja"><span class="es">Código</span><span class="en">Code</span> →</a>
           </div>
-        </div>
+      </div>
       </article>
 
       <!-- APA -->
       <article class="card featured">
-        <div>
+        <div class="pic" style="--c:#ff8a5c"><svg viewBox="14 0 280 208" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><ellipse cx="154" cy="182" rx="126" ry="7" fill="#d9603a"/><path d="M34 96q34-16 64 4v72q-30-18-64-4zM98 100q32-20 66-4v72q-34-14-66 4z" fill="#fff"/><path d="M98 100v72" stroke="#d9c5b8" stroke-width="3"/><path d="M46 112q20-6 40 4M46 126q20-6 40 4M46 140q20-6 40 4M110 116q20-10 42-4M110 130q20-10 42-4" stroke="#0c2340" stroke-width="3" fill="none" stroke-linecap="round" opacity=".55"/><rect x="188" y="26" width="86" height="152" rx="13" fill="#0c2340"/><rect x="194" y="34" width="74" height="136" rx="7" fill="#fff"/><g fill="#1fa77a"><rect x="202" y="46" width="15" height="15" rx="4"/><rect x="202" y="70" width="15" height="15" rx="4"/><rect x="202" y="94" width="15" height="15" rx="4"/></g><rect x="202" y="118" width="15" height="15" rx="4" fill="#d5dee6"/><path d="M205.500 53l3 4 6-7M205.500 77l3 4 6-7M205.500 101l3 4 6-7" stroke="#fff" stroke-width="2.500" fill="none"/><path d="M224 53h34M224 77h26M224 101h34M224 125h22" stroke="#9fb0bf" stroke-width="5" stroke-linecap="round"/><rect x="202" y="144" width="58" height="17" rx="8.500" fill="#ffc531"/></svg></div>
+        <div class="body">
           <div class="head"><h3><span class="es">Plataforma APA</span><span class="en">APA Platform</span></h3>
             <span class="status"><span class="es">Completo</span><span class="en">Complete</span></span></div>
           <div class="kind"><span class="es">Seguimiento educativo con IA, junto a una ONG</span><span class="en">AI-assisted learning tracking, built with an NGO</span></div>
@@ -192,17 +230,17 @@
             <li>Offline-first with automatic sync</li>
             <li>Minors' data protected with RLS, roles and AES-256 encryption</li>
           </ul>
-        </div>
-        <div class="col2">
           <div class="tags"><span>Next.js 14</span><span>TypeScript</span><span>Supabase</span><span>PostgreSQL</span><span>Gemini</span><span>LangChain.js</span><span>IndexedDB</span><span>Vitest</span></div>
           <div class="actions">
             <a href="https://github.com/MorenaCaparros/plataformaAPA-portfolio"><span class="es">Código</span><span class="en">Code</span> →</a>
           </div>
-        </div>
+      </div>
       </article>
 
       <!-- CASITAPP -->
-      <article class="card">
+      <article class="card featured">
+        <div class="pic"><img src="img/casitapp.webp" alt="CasitApp" loading="lazy"></div>
+        <div class="body">
         <div class="head"><h3>Casitapp</h3>
           <span class="status"><span class="es">En desarrollo</span><span class="en">In development</span></span></div>
         <div class="kind"><span class="es">App iOS y Android</span><span class="en">iOS and Android app</span></div>
@@ -210,21 +248,27 @@
         <p class="en">Household chores shared among roommates or family, with a points system so nobody has to keep score by hand. Works offline and syncs in real time.</p>
         <div class="tags"><span>React Native</span><span>Expo</span><span>TypeScript</span><span>Supabase</span><span>pg_cron</span><span>TanStack Query</span><span>RevenueCat</span><span>Jest · pgTAP</span><span>Claude Code hooks</span></div>
         <div class="actions"><a href="https://github.com/MorenaCaparros/casitapp-portfolio"><span class="es">Código</span><span class="en">Code</span> →</a></div>
+      </div>
       </article>
 
       <!-- NUVAI -->
       <article class="card">
+        <div class="pic" style="--c:#1f4b5c"><svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="160" cy="100" r="78" fill="#2b6476"/><ellipse cx="160" cy="166" rx="44" ry="6" fill="#12323e"/><rect x="146" y="34" width="28" height="26" rx="5" fill="#e6bd7d"/><rect x="152" y="56" width="16" height="12" fill="#b98f52"/><rect x="126" y="66" width="68" height="100" rx="14" fill="#f3e4cb"/><path d="M174 66h6q14 0 14 14v72q0 14-14 14h-6z" fill="#d6bb90"/><rect x="136" y="92" width="38" height="46" rx="4" fill="#fff"/><path d="M142 102h26M142 111h20M142 120h26M142 129h14" stroke="#1f4b5c" stroke-width="3" stroke-linecap="round"/><path d="M84 62V38h24M212 38h24v24M236 138v24h-24M108 162H84v-24" fill="none" stroke="#ffc531" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M80 100h160" stroke="#ff5b45" stroke-width="4"/></svg></div>
+        <div class="body">
         <div class="head"><h3>Nuvai</h3>
           <span class="status"><span class="es">En desarrollo</span><span class="en">In development</span></span></div>
         <div class="kind"><span class="es">App de cosmética</span><span class="en">Skincare app</span></div>
         <p class="es">Escaneás el código de barras o la etiqueta de un producto y la app te muestra sus ingredientes, cuáles conviene mirar con cuidado y un puntaje orientativo de 0 a 100 basado en fuentes públicas. También permite armar tu rutina y guardar favoritos. En español e inglés.</p>
         <p class="en">Scan a product's barcode or label and the app shows its ingredients, which ones deserve caution, and an indicative 0 to 100 score based on public sources. You can also build a routine and save favorites. In Spanish and English.</p>
         <div class="tags"><span>React Native</span><span>Expo Router</span><span>TypeScript</span><span>Google Vision</span><span>Supabase</span><span>i18n</span><span>Jest</span><span>EAS</span></div>
-        <div class="actions" style="color:var(--muted);font-weight:400"><span class="es">Código privado</span><span class="en">Private code</span></div>
+        <div class="actions" style="color:var(--mut);font-weight:500"><span class="es">Código privado</span><span class="en">Private code</span></div>
+      </div>
       </article>
 
       <!-- VESTED REWARDS -->
       <article class="card">
+        <div class="pic"><img src="img/vested.webp" alt="Portada de Vested Rewards" loading="lazy"></div>
+        <div class="body">
         <div class="head"><h3>Vested Rewards</h3>
           <span class="status">Hackathon 2026</span></div>
         <div class="kind">Cardano DevX Hackathon</div>
@@ -236,10 +280,13 @@
           <a href="https://youtu.be/RiUSR1UDe9Y">Video →</a>
           <a href="https://github.com/MorenaCaparros/vested-rewards"><span class="es">Código</span><span class="en">Code</span> →</a>
         </div>
+      </div>
       </article>
 
       <!-- GEODROP -->
       <article class="card">
+        <div class="pic"><img src="img/geodrop.webp" alt="Portada de la presentación de GeoDrop" loading="lazy"></div>
+        <div class="body">
         <div class="head"><h3>GeoDrop Neural Edge</h3>
           <span class="status">Paper · CoNaIISI 2026</span></div>
         <div class="kind"><span class="es">TinyML para agricultura de precisión</span><span class="en">TinyML for precision agriculture</span></div>
@@ -250,10 +297,13 @@
           <a href="https://geodrop-conaiisi.netlify.app"><span class="es">Presentación</span><span class="en">Presentation</span> →</a>
           <a href="https://doi.org/10.5281/zenodo.23815208">Paper (Zenodo) →</a>
         </div>
+      </div>
       </article>
 
       <!-- HUELLA IA -->
       <article class="card">
+        <div class="pic"><img src="img/huella.webp" alt="Pantalla inicial de Tu Huella IA" loading="lazy"></div>
+        <div class="body">
         <div class="head"><h3>Tu Huella IA</h3>
           <span class="status"><span class="es">Usada en un evento</span><span class="en">Used at a live event</span></span></div>
         <div class="kind">Global.IA 2025</div>
@@ -264,10 +314,13 @@
           <a href="https://huelladigital-gamma.vercel.app">Demo →</a>
           <a href="https://github.com/MorenaCaparros/huelladigital"><span class="es">Código</span><span class="en">Code</span> →</a>
         </div>
+      </div>
       </article>
 
       <!-- LA AVENTURA DE JUAN -->
       <article class="card">
+        <div class="pic"><img src="img/juan.webp" alt="Menú del juego con sus personajes" loading="lazy"></div>
+        <div class="body">
         <div class="head"><h3>La Aventura de Juan</h3>
           <span class="status"><span class="es">Para jugar</span><span class="en">Playable</span></span></div>
         <div class="kind"><span class="es">Juego web 2D</span><span class="en">2D web game</span></div>
@@ -275,52 +328,65 @@
         <p class="en">An adventure game built from a child's drawings, turned into animated characters. It has episodes, a storybook mode, code-generated music and touch controls. In Spanish.</p>
         <div class="tags"><span>JavaScript</span><span>Phaser 3</span><span>Python</span></div>
         <div class="actions"><a href="la-aventura-de-juan/"><span class="es">Jugar</span><span class="en">Play</span> →</a></div>
+      </div>
       </article>
 
       <!-- CHAT DATOS -->
       <article class="card">
+        <div class="pic" style="--c:#ffc531"><svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="40" cy="190" r="100" fill="#ffd86e"/><path d="M36 34h150q14 0 14 14v36q0 14-14 14H76l-24 20V98H36q-14 0-14-14V48q0-14 14-14z" fill="#0c2340"/><path d="M44 56h118M44 74h76" stroke="#fff" stroke-width="7" stroke-linecap="round"/><rect x="138" y="86" width="160" height="96" rx="12" fill="#fff"/><path d="M158 166v-22h18v22zM186 166v-40h18v40zM242 166v-30h18v30z" fill="#4aa3dc"/><path d="M214 166v-62h18v62z" fill="#ff5b45"/><path d="M152 167h132" stroke="#0c2340" stroke-width="3"/></svg></div>
+        <div class="body">
         <div class="head"><h3><span class="es">Chat con tus datos</span><span class="en">Chat with your data</span></h3></div>
         <div class="kind"><span class="es">Consultas en lenguaje natural</span><span class="en">Natural-language analytics</span></div>
         <p class="es">Le preguntás en español a un dataset de 1.500 tickets de soporte. Un LLM traduce la pregunta a pandas y la app arma la tabla y el gráfico.</p>
         <p class="en">Ask questions in plain language about a dataset of 1,500 support tickets. An LLM translates them into pandas queries and the app builds the table and chart.</p>
         <div class="tags"><span>Python</span><span>Streamlit</span><span>pandas</span><span>Llama 3 (Groq)</span><span>Plotly</span></div>
         <div class="actions"><a href="https://github.com/MorenaCaparros/Portfolio"><span class="es">Código</span><span class="en">Code</span> →</a></div>
+      </div>
       </article>
 
       <!-- STREAMRADAR -->
       <article class="card">
+        <div class="pic" style="--c:#4b2a9b"><svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="#8d6fe0" stroke-width="3"><circle cx="160" cy="100" r="40"/><circle cx="160" cy="100" r="76"/><circle cx="160" cy="100" r="114"/></g><path d="M160 100L250 30A114 114 0 0 1 274 100z" fill="#27d3a2" opacity=".55"/><rect x="133" y="80" width="54" height="40" rx="11" fill="#fff"/><path d="M153 89l18 11-18 11z" fill="#ff5b45"/><circle cx="98" cy="62" r="8" fill="#ffc531"/><circle cx="222" cy="66" r="10" fill="#27d3a2"/><circle cx="208" cy="152" r="7" fill="#ffc531"/><circle cx="74" cy="134" r="10" fill="#ff5b45"/></svg></div>
+        <div class="body">
         <div class="head"><h3>StreamRadar</h3></div>
         <div class="kind"><span class="es">Dashboard de plataformas de streaming</span><span class="en">Streaming platforms dashboard</span></div>
         <p class="es">Toma datos de las APIs de Twitch, YouTube y Kick, los analiza en notebooks y actualiza el dashboard solo con GitHub Actions.</p>
         <p class="en">Pulls data from the Twitch, YouTube and Kick APIs, analyzes it in notebooks and refreshes the dashboard automatically with GitHub Actions.</p>
         <div class="tags"><span>Python</span><span>REST APIs</span><span>Jupyter</span><span>GitHub Actions</span></div>
         <div class="actions"><a href="https://github.com/MorenaCaparros/StreamRadar"><span class="es">Código</span><span class="en">Code</span> →</a></div>
+      </div>
       </article>
 
       <!-- SIMULACION -->
       <article class="card">
+        <div class="pic" style="--c:#1fa77a"><svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M0 150h320v50H0z" fill="#137a58"/><g fill="#fff"><circle cx="28" cy="104" r="11"/><path d="M12 150v-16q0-16 16-16t16 16v16z"/></g><g fill="#ffc531"><circle cx="70" cy="104" r="11"/><path d="M54 150v-16q0-16 16-16t16 16v16z"/></g><g fill="#fff"><circle cx="112" cy="104" r="11"/><path d="M96 150v-16q0-16 16-16t16 16v16z"/></g><path d="M138 128h26m-9-9l9 9-9 9" stroke="#0c2340" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><g><rect x="180" y="116" width="58" height="9" rx="3" fill="#0c2340"/><path d="M186 125v25M232 125v25M258 125v25M304 125v25" stroke="#0c2340" stroke-width="5"/><rect x="252" y="116" width="58" height="9" rx="3" fill="#0c2340"/></g><circle cx="209" cy="80" r="12" fill="#ff5b45"/><path d="M191 116q0-22 18-22t18 22z" fill="#ff5b45"/><circle cx="281" cy="80" r="12" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="5 5"/><circle cx="246" cy="36" r="21" fill="#fff"/><path d="M246 24v13l9 6" stroke="#0c2340" stroke-width="4" fill="none" stroke-linecap="round"/></svg></div>
+        <div class="body">
         <div class="head"><h3><span class="es">Simulación de un centro de apoyo escolar</span><span class="en">Tutoring center simulation</span></h3></div>
         <div class="kind">UCASAL · <span class="es">Modelos y Simulación</span><span class="en">Modeling and Simulation</span></div>
         <p class="es">Una simulación de eventos discretos para ver si los voluntarios alcanzan para cubrir la demanda. Compara 5 escenarios y 2 políticas de asignación, mide esperas y ocupación, y tiene un dashboard en Streamlit.</p>
         <p class="en">A discrete-event simulation to check whether volunteers can keep up with demand. It compares 5 scenarios and 2 assignment policies, measures wait times and utilization, and includes a Streamlit dashboard.</p>
         <div class="tags"><span>Python</span><span>SimPy</span><span>Streamlit</span></div>
         <div class="actions"><a href="https://github.com/MorenaCaparros/Modelos-y-Simulacion-Asociacion-Civil"><span class="es">Código</span><span class="en">Code</span> →</a></div>
+      </div>
       </article>
 
       <!-- TF-IDF -->
       <article class="card">
+        <div class="pic" style="--c:#4aa3dc"><svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M0 160h320v40H0z" fill="#1c74c4"/><g fill="#d3eaf7"><rect x="30" y="50" width="70" height="94" rx="7" transform="rotate(-8 65 97)"/><rect x="220" y="50" width="70" height="94" rx="7" transform="rotate(8 255 97)"/></g><path d="M44 78l40-6M46 94l40-6M48 110l26-4M236 72l40 6M234 88l40 6M232 104l26 4" stroke="#7fb9db" stroke-width="6" stroke-linecap="round"/><rect x="112" y="24" width="96" height="128" rx="9" fill="#fff"/><path d="M128 50h64M128 68h64M128 86h44" stroke="#0c2340" stroke-width="7" stroke-linecap="round"/><path d="M128 50h34" stroke="#ff5b45" stroke-width="7" stroke-linecap="round"/><circle cx="196" cy="140" r="25" fill="#ffc531"/><path d="M185 140l8 9 15-17" stroke="#0c2340" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="body">
         <div class="head"><h3><span class="es">Recomendador de material</span><span class="en">Learning material recommender</span></h3></div>
         <div class="kind">UCASAL · <span class="es">Análisis de Datos Masivos</span><span class="en">Big Data Analysis</span></div>
         <p class="es">Recomienda el documento más adecuado para cada chico según la dificultad diagnosticada, usando TF-IDF y similitud coseno.</p>
         <p class="en">Recommends the best-fitting document for each child based on their diagnosed difficulty, using TF-IDF and cosine similarity.</p>
         <div class="tags"><span>Python</span><span>scikit-learn</span><span>pandas</span></div>
         <div class="actions"><a href="https://github.com/MorenaCaparros/Analisis-de-Datos-Asociacion-Civil"><span class="es">Código</span><span class="en">Code</span> →</a></div>
+      </div>
       </article>
 
     </div>
-  </section>
+  </div></section>
 
-  <section id="otros">
+  <section id="otros" class="more"><div class="wrap">
     <h2><span class="es">Más cosas que hice</span><span class="en">More things I've built</span></h2>
     <p class="sub"><span class="es">Proyectos más chicos, de cursos o de práctica.</span><span class="en">Smaller projects, coursework and practice.</span></p>
     <div class="small-list">
@@ -337,9 +403,9 @@
       <div><b><span class="es">Landing para un estudio jurídico</span><span class="en">Law firm landing page</span></b>
         <span>Next.js · Netlify.</span></div>
     </div>
-  </section>
+  </div></section>
 
-  <section id="stack">
+  <section id="stack"><div class="wrap">
     <h2>Stack</h2>
     <p class="sub"><span class="es">Lo que uso en el día a día y en estos proyectos.</span><span class="en">What I use day to day and in these projects.</span></p>
     <div class="stack">
@@ -352,20 +418,20 @@
       <div><b><span class="es">Visualización</span><span class="en">Visualization</span></b>Power BI, Looker Studio, Tableau, Streamlit</div>
       <div><b><span class="es">Calidad</span><span class="en">Quality</span></b>Jest, Vitest, pgTAP, Maestro, typecheck, lint</div>
     </div>
-  </section>
+  </div></section>
 
-  <section id="contacto">
+  <section id="contacto" class="contact"><div class="wrap">
     <h2><span class="es">Contacto</span><span class="en">Contact</span></h2>
     <p class="sub">
       <span class="es">Mar del Plata, Argentina (UTC-3). Trabajo en remoto, en español o en inglés.</span>
       <span class="en">Mar del Plata, Argentina (UTC-3). Open to remote work in English or Spanish.</span>
     </p>
-    <div class="links" style="display:flex;flex-wrap:wrap;gap:10px">
-      <a class="btn primary" href="mailto:morens217@gmail.com">morens217@gmail.com</a>
+    <a class="mail" href="mailto:morens217@gmail.com">morens217@gmail.com</a>
+    <div class="links">
       <a class="btn" href="https://www.linkedin.com/in/morenacaparros/">LinkedIn</a>
       <a class="btn" href="https://github.com/MorenaCaparros">GitHub</a>
     </div>
-  </section>
+  </div></section>
 
 </main>
 
